@@ -18,12 +18,14 @@ Teams often use one AI model to score another's answers, then compare the averag
 - Corrects the judge's score using a batch of answers that people labelled
 - Shows a likely range, not one number, for each user group
 - Recommends shipping to everyone, shipping to some groups, collecting more evidence, or holding
-- Shows which extra evidence would narrow the range most
-- Loads a CSV, and copies a decision note or a shareable link
+- Opens or closes a barrier for each group as you drag your quality bar
+- Says how many answers must pass for a group to clear the bar
+- Shows what more test answers or human labels would buy you
+- Loads a CSV (template included), remembers your numbers on your device, and copies a decision note or a shareable link
 
 ## Try it
 
-Open the live link. Sample data is already loaded. Then set "Severe failures found" to 1, or lower the bar to 50%, and watch the decision change.
+Open the live link. Sample data is already loaded. Then set "Severe failures found" to 1, or drag the bar to 50%, and watch the decision change.
 
 ## Method
 

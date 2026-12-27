@@ -9,3 +9,6 @@
 | Refuse to correct a judge close to guessing | Always show a number | The correction becomes unstable and misleading | None expected |
 | One judge check for all groups | A separate check per group | Asks for far less labelling to get started | Evidence that the judge is worse in some languages. This is the biggest known limit |
 | Run fully in the browser | Accounts and saved projects | Eval data can be sensitive, and no sign-up means faster trials | Teams ask to track launches over time |
+| Drag the bar on the chart, with a slider and a number box beside it | A number box only | The bar is a judgement, so people should see what each choice costs. The slider works without dragging | None expected |
+| Say what each group needs to clear the bar | Only say it failed | "Needs 225 of 250, has 215" is something a team can plan around | Teams treat it as a target to game |
+| Remember numbers on the device | Lose them on refresh | Re-entering eval counts is tedious | None expected |

@@ -59,3 +59,17 @@ test('CSV splits human-labelled rows from the test set', () => {
   assert.deepEqual(r.judge, { good: 1, goodPassed: 1, bad: 1, badFailed: 1 });
   assert.throws(() => parseCsv('judge,human\nmaybe,\n'), /Row 2/);
 });
+
+import { passesNeeded, withMore, decide as decideAgain, estimate as est2, status as status2 } from './model.js';
+const judge2 = { good: 120, goodPassed: 114, bad: 80, badFailed: 60 };
+test('passesNeeded is the exact tipping point', () => {
+  const k = passesNeeded(250, judge2, 0.85);
+  assert.equal(status2(est2({ n: 250, k, ...judge2 }), 0.85), 'clears');
+  assert.notEqual(status2(est2({ n: 250, k: k - 1, ...judge2 }), 0.85), 'clears');
+  assert.equal(passesNeeded(5, judge2, 0.99), null);
+});
+test('more evidence at the same rates narrows the range and keeps the raw score', () => {
+  const s = { segments: [{ name: 'a', n: 200, k: 180 }], judge: judge2, minimum: 0.85, severe: 0 };
+  const a = decideAgain(s).overall, b = decideAgain(withMore(s, 5, 5)).overall;
+  assert.ok(b.high - b.low < a.high - a.low); assert.ok(Math.abs(a.raw - b.raw) < 1e-12);
+});

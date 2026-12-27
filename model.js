@@ -113,3 +113,15 @@ export function parseCsv(text) {
   if (!judge.good || !judge.bad) throw new Error('Include some human-labelled good answers and some bad ones, so the judge can be checked.');
   return { segments: [...seg.values()], judge };
 }
+
+// Fewest passes, out of the same number of answers, that would put the whole range above the bar.
+// Returns null when even a perfect score would not be enough evidence.
+export function passesNeeded(n, judge, minimum) {
+  for (let k = 0; k <= n; k++) if (status(estimate({ n, k, ...judge }), minimum) === 'clears') return k;
+  return null;
+}
+
+// The same rates with more evidence behind them. Kept unrounded, since it is a projection.
+export function withMore({ segments, judge, ...rest }, answers, labels) {
+  return { ...rest, segments: segments.map((s) => ({ ...s, n: s.n * answers, k: s.k * answers })), judge: Object.fromEntries(Object.entries(judge).map(([k, v]) => [k, v * labels])) };
+}
