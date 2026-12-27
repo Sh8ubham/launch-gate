@@ -2,7 +2,9 @@
 
 **Is this AI feature good enough to ship?** Launch Gate turns eval results into a ship, hold or collect-more decision, corrected for the mistakes an AI judge makes.
 
-Live: https://launch-gate-sh8ubham.vercel.app
+Live: https://launch-gate-rosy.vercel.app
+
+![Launch Gate recommending a launch to English users only](docs/screenshot.jpg)
 
 ## The problem
 
