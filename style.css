@@ -1,0 +1,53 @@
+:root { --ink:#16232e; --soft:#4d5d69; --line:#c3ced6; --page:#edf2f5; --go:#006b54; --wait:#8a5200; --stop:#a8201a; --sign:var(--go); }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font:1rem/1.5 Overpass, "Segoe UI", sans-serif; }
+header, main, footer { max-width:1160px; margin:0 auto; padding:0 24px; }
+header { padding-top:28px; display:grid; grid-template-columns:auto 1fr; gap:8px 40px; align-items:baseline; }
+h1 { font-size:1.5rem; font-weight:800; margin:0; white-space:nowrap; }
+header p { margin:0; max-width:74ch; color:var(--soft); }
+h2 { font-size:1.375rem; line-height:1.25; font-weight:800; margin:0 0 6px; }
+main { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:36px 48px; padding-top:24px; }
+.sign { grid-column:1/-1; background:var(--sign); color:#fff; border-radius:22px; padding:34px 40px 30px; box-shadow:inset 0 0 0 6px var(--sign), inset 0 0 0 10px #fff; }
+.verdict { font-size:clamp(2.25rem,6vw,4.5rem); line-height:1.02; font-weight:800; letter-spacing:-.02em; margin:0 0 12px; overflow-wrap:anywhere; }
+.sign p:last-child { margin:0; font-size:1.125rem; max-width:72ch; }
+.sample, .hint { color:var(--soft); margin:0 0 12px; }
+.hint { font-size:.9rem; }
+#chart svg { display:block; width:100%; height:auto; overflow:visible; }
+svg text { font-family:inherit; fill:var(--ink); }
+svg .muted { fill:var(--soft); }
+.key { list-style:none; display:flex; flex-wrap:wrap; gap:6px 22px; padding:0; margin:8px 0 20px; font-size:.9rem; }
+.key li { display:flex; align-items:center; gap:8px; }
+.k-bar { width:26px; height:10px; border-radius:5px; background:#7d8f9b; }
+.k-dot { width:12px; height:12px; border-radius:50%; background:var(--ink); }
+.k-raw { width:12px; height:12px; border-radius:50%; border:2px solid var(--ink); background:#fff; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:.95rem; }
+th, td { text-align:right; padding:8px 10px; border-bottom:1px solid var(--line); }
+th:first-child, td:first-child { text-align:left; padding-left:0; }
+th { font-weight:600; color:var(--soft); }
+fieldset { border:0; padding:0; margin:0 0 22px; }
+legend { font-weight:600; padding:0; margin-bottom:8px; }
+label { display:block; font-size:.9rem; color:var(--soft); }
+input[type=number], input[type=text] { display:block; width:100%; margin-top:3px; padding:9px 10px 7px; font:inherit; font-size:1rem; color:var(--ink); background:#fff; border:1px solid #81919c; border-radius:6px; }
+input[aria-invalid=true] { border:2px solid var(--stop); }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+.pair label { display:flex; flex-direction:column; justify-content:flex-end; }
+.seg { display:grid; grid-template-columns:1.3fr 1fr 1fr 32px; gap:8px; align-items:end; margin-bottom:8px; }
+.seg button { padding:0; height:41px; border:0; background:none; font-size:1.3rem; color:var(--soft); }
+button, .file { font:inherit; font-weight:600; font-size:.95rem; color:var(--ink); background:none; border:1.5px solid var(--ink); border-radius:6px; padding:9px 14px 7px; cursor:pointer; }
+button.primary { background:var(--ink); color:#fff; }
+button:disabled { opacity:.45; cursor:default; }
+.actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
+.file input { position:absolute; width:1px; height:1px; opacity:0; }
+:focus-visible, .file:focus-within { outline:3px solid #1668c7; outline-offset:2px; }
+.error { color:var(--stop); font-weight:600; margin:0 0 12px; }
+.error:empty, #toast:empty { display:none; }
+#next { padding-left:1.3em; } #next li { margin-bottom:6px; }
+.next { grid-column:1; } .notes { grid-column:1; } .inputs { grid-column:2; grid-row:2/5; }
+details { border-top:1px solid var(--line); padding:12px 0; max-width:74ch; }
+summary { font-weight:600; cursor:pointer; }
+a { color:#0b559f; }
+footer { padding-top:28px; padding-bottom:36px; color:var(--soft); }
+@media (max-width:900px) { main { grid-template-columns:minmax(0,1fr); } .inputs { grid-column:1; grid-row:auto; } header { grid-template-columns:1fr; } }
+@media (max-width:520px) { header, main, footer { padding-left:16px; padding-right:16px; } .sign { padding:28px 26px 26px; } }
+@media (max-width:520px) { th, td { padding:8px 6px; font-size:.88rem; } td:nth-child(4), th:nth-child(4) { white-space:nowrap; } }

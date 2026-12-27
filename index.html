@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Gate: is this AI feature good enough to ship?</title>
+<meta name="description" content="Turn AI eval results into a ship, hold or collect-more decision, corrected for the mistakes your AI judge makes.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23006B54'/><path d='M8 17l6 6 11-13' fill='none' stroke='white' stroke-width='4'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Launch Gate</h1>
+  <p>For product managers deciding whether an AI feature is good enough to ship. AI judges make mistakes when they score answers. This corrects for those mistakes before you decide.</p>
+</header>
+<main>
+  <section id="sign" class="sign" aria-live="polite">
+    <p id="verdict" class="verdict"></p>
+    <p id="why"></p>
+  </section>
+
+  <section class="gate" aria-labelledby="gate-h">
+    <h2 id="gate-h">Which users get answers above your bar?</h2>
+    <p id="sample" class="sample">Sample data, invented for this demo: a homework helper that answers in three languages.</p>
+    <div id="chart"></div>
+    <ul class="key">
+      <li><span class="k-bar"></span>Likely true quality (95% range)</li>
+      <li><span class="k-dot"></span>Best estimate</li>
+      <li><span class="k-raw"></span>What the AI judge reported</li>
+    </ul>
+    <div class="scroll"><table id="table"></table></div>
+  </section>
+
+  <section class="inputs" aria-labelledby="in-h">
+    <h2 id="in-h">Your eval results</h2>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Answers scored by the AI judge</legend>
+        <div id="segments"></div>
+        <button type="button" id="add">Add a user group</button>
+      </fieldset>
+      <fieldset>
+        <legend>How well the judge agrees with people</legend>
+        <p class="hint">Have people label a separate batch of answers, then compare with the judge.</p>
+        <div class="pair"><label>People said good<input name="good" type="number" min="1"></label><label>Judge also passed<input name="goodPassed" type="number" min="0"></label></div>
+        <div class="pair"><label>People said bad<input name="bad" type="number" min="1"></label><label>Judge also failed<input name="badFailed" type="number" min="0"></label></div>
+      </fieldset>
+      <fieldset>
+        <legend>Your bar</legend>
+        <div class="pair"><label>Minimum good answers, %<input name="minimum" type="number" min="1" max="99"></label><label>Severe failures found<input name="severe" type="number" min="0"></label></div>
+        <p class="hint">Severe means harmful, not just wrong. One is enough to hold the launch.</p>
+      </fieldset>
+    </form>
+    <p id="error" class="error" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="copy" class="primary">Copy decision note</button>
+      <button type="button" id="link">Copy link to this result</button>
+      <label class="file">Load a CSV<input type="file" id="csv" accept=".csv,text/csv"></label>
+      <button type="button" id="reset">Reset to sample</button>
+    </div>
+    <p class="hint">CSV columns: segment, judge, human. Use pass or fail, and leave human blank where nobody checked. The file is read in your browser and is not uploaded.</p>
+    <p id="toast" role="status"></p>
+  </section>
+
+  <section class="next" aria-labelledby="next-h">
+    <h2 id="next-h">If you need more certainty</h2>
+    <p id="next-lead"></p>
+    <ol id="next"></ol>
+  </section>
+
+  <section class="notes">
+    <details><summary>How the decision is made</summary>
+      <p>The judge’s pass rate is corrected using how often it agrees with people on good and bad answers. The 95% range includes uncertainty from both the test answers and the human labels, following <a href="https://arxiv.org/abs/2511.21140">Lee et al. (2025)</a>.</p>
+      <p>A group clears the bar when its whole range is above the minimum, and misses it when the whole range is below. Anything else needs more evidence. That ship, hold or collect rule is a design choice of this tool, not part of the paper.</p>
+    </details>
+    <details><summary>What this cannot tell you</summary>
+      <ul>
+        <li>It assumes the judge is equally accurate for every group. If you suspect it is worse in Hindi than in English, label a batch for each language and run them separately.</li>
+        <li>With many groups, one may clear or miss the bar by chance.</li>
+        <li>It cannot help if your test answers do not look like real use.</li>
+        <li>Finding no severe failures does not prove there are none.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+<footer><p>Built by Kumar Shubham with AI coding assistance. <a href="https://github.com/Sh8ubham/launch-gate">Code, product brief and decision log</a></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
